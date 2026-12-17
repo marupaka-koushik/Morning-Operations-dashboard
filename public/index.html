@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Morning Operations Dashboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Morning Operations Check · 10-Min Brief</p>
+          <h1>Service Usage &amp; Health</h1>
+        </div>
+        <div class="topbar-meta">
+          <span id="window-badge" class="meta-pill">2026-10-01 to 2026-10-30</span>
+          <span id="records-badge" class="meta-pill">Loading...</span>
+        </div>
+      </header>
+
+      <section id="alert-banner" class="alert-banner" aria-label="Needs Attention" hidden>
+        <div class="alert-banner-header">
+          <span class="alert-tag">Needs Attention</span>
+          <span class="alert-sub">7-day window compared against prior baseline</span>
+        </div>
+        <div id="alert-list" class="alert-list"></div>
+      </section>
+
+      <section class="kpi-grid" aria-label="Decision KPIs">
+        <article class="kpi-card">
+          <p class="kpi-label">Total Spend (USD)</p>
+          <p id="kpi-spend" class="kpi-value">—</p>
+          <p id="kpi-spend-sub" class="kpi-sub">—</p>
+        </article>
+
+        <article class="kpi-card">
+          <p class="kpi-label">Overall Error Rate</p>
+          <p id="kpi-error-rate" class="kpi-value">—</p>
+          <p id="kpi-error-sub" class="kpi-sub">—</p>
+        </article>
+
+        <article class="kpi-card">
+          <p class="kpi-label">Fleet Avg P95 Latency</p>
+          <p id="kpi-latency" class="kpi-value">—</p>
+          <p id="kpi-latency-sub" class="kpi-sub">—</p>
+        </article>
+      </section>
+
+      <section class="filters-card" aria-label="Filters">
+        <div class="filter-group">
+          <label for="service-select">Service</label>
+          <select id="service-select">
+            <option value="all">All 8 Services</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="start-date">Start Date</label>
+          <input id="start-date" type="date" />
+        </div>
+
+        <div class="filter-group">
+          <label for="end-date">End Date</label>
+          <input id="end-date" type="date" />
+        </div>
+
+        <div class="filter-group filter-search">
+          <label for="search-input">Search (service / region)</label>
+          <input id="search-input" type="search" placeholder="e.g. search, ap-south-1..." />
+        </div>
+
+        <button id="reset-filters" class="btn-reset" type="button">Reset</button>
+      </section>
+
+      <section class="charts-grid" aria-label="Daily Trends">
+        <article class="panel chart-panel">
+          <div class="panel-header">
+            <h2>Daily Error Rate (%)</h2>
+            <span id="err-chart-legend" class="chart-legend"></span>
+          </div>
+          <div id="err-chart" class="chart-box"></div>
+        </article>
+
+        <article class="panel chart-panel">
+          <div class="panel-header">
+            <h2>Daily P95 Latency (ms)</h2>
+            <span id="p95-chart-legend" class="chart-legend"></span>
+          </div>
+          <div id="p95-chart" class="chart-box"></div>
+        </article>
+      </section>
+
+      <section class="panel" aria-label="Service Health Breakdown">
+        <div class="panel-header">
+          <h2>Service Health Breakdown</h2>
+          <span class="muted">Click any row to filter · sorted by severity</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Service</th>
+                <th>Region</th>
+                <th class="num">Requests</th>
+                <th class="num">Error Rate %</th>
+                <th class="num">Avg P95 ms</th>
+                <th class="num">Total Cost</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="services-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="hygiene-footer">
+        <details id="hygiene-details">
+          <summary class="hygiene-summary">
+            <span id="hygiene-title">Data Hygiene Notes</span>
+            <span id="hygiene-counts" class="muted"></span>
+          </summary>
+          <ul id="hygiene-list" class="hygiene-list"></ul>
+        </details>
+      </footer>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "morning-ops-dashboard",
+  "version": "1.0.0",
+  "description": "Morning operations dashboard for inspecting 30 days of service usage, anomalies, and degrading services.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
